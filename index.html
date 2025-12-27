@@ -1,0 +1,213 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <!-- displays site properly based on user's device -->
+
+    <link
+      rel="icon"
+      type="image/png"
+      sizes="32x32"
+      href="./assets/images/favicon-32x32.png"
+    />
+
+    <title>Frontend Mentor | FAQ accordion</title>
+    <!-- font  -->
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Work+Sans:ital,wght@0,100..900;1,100..900&display=swap"
+      rel="stylesheet"
+    />
+
+    <style>
+      * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+      }
+      :root {
+        --white: hsl(0, 100%, 100%);
+        --purple-100: hsl(275, 100%, 97%);
+        --purple-600: hsl(292, 16%, 49%);
+        --purple-950: hsl(292, 42%, 14%);
+      }
+      main {
+        background-image: url("assets/images/background-pattern-mobile.svg");
+        background-repeat: no-repeat;
+        background-position: top;
+        background-size: contain;
+        background-color: var(--purple-600);
+        display: grid;
+        grid-template-columns: 1fr;
+        place-items: center;
+
+        font-family: "Work Sans", sans-serif;
+        min-height: 100vh;
+      }
+      .heading {
+        display: flex;
+        align-items: center;
+        gap: 1em;
+      }
+      main .faq__section {
+        background-color: var(--white);
+        border-radius: 1rem;
+        padding: 2rem;
+        margin: 5rem 2rem;
+      }
+      .faq__section .faq-question {
+        border-bottom: 1px solid var(--purple-100);
+        margin-top: 1.5rem;
+        /* padding: 1rem 0; */
+      }
+      .faq-question h2 {
+        color: var(--purple-950);
+      }
+      .faq-question p {
+        color: var(--purple-600);
+        margin-bottom: 1.5rem;
+      }
+      .faq-question .question {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        gap: 1rem;
+        margin-bottom: 1.5rem;
+      }
+      .faq-question .btn__icon {
+        transition: all 0.3s ease-in-out;
+      }
+
+      .question h2 {
+        font-size: 1.1rem;
+      }
+
+      @media (min-width: 1000px) {
+        main {
+          background-image: url("assets/images/background-pattern-desktop.svg");
+        }
+        .faq__section {
+          width: 40%;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <header></header>
+    <main>
+      <aticle class="faq__section">
+        <div class="heading">
+          <img src="assets/images/icon-star.svg" alt="star icon" />
+          <h1>FAQS</h1>
+        </div>
+
+        <div class="faq-question">
+          <div class="question">
+            <h2>What is Frontend Mentor, and how will it help me?</h2>
+            <img
+              src="/assets/images/icon-plus.svg"
+              class="btn__icon"
+              data-open="/assets/images/icon-minus.svg"
+              data-close="/assets/images/icon-plus.svg"
+              alt="Minus icon"
+            />
+          </div>
+
+          <p class="answer">
+            Frontend Mentor offers realistic coding challenges to help
+            developers improve their frontend coding skills with projects in
+            HTML, CSS, and JavaScript. It's suitable for all levels and ideal
+            for portfolio building.
+          </p>
+        </div>
+
+        <div class="faq-question">
+          <div class="question">
+            <h2>Is Frontend Mentor free?</h2>
+            <img
+              src="/assets/images/icon-plus.svg"
+              class="btn__icon"
+              data-open="/assets/images/icon-minus.svg"
+              data-close="/assets/images/icon-plus.svg"
+              alt="Minus icon"
+            />
+          </div>
+
+          <p class="answer">
+            Yes, Frontend Mentor offers both free and premium coding challenges,
+            with the free option providing access to a range of projects
+            suitable for all skill levels.
+          </p>
+        </div>
+
+        <div class="faq-question">
+          <div class="question">
+            <h2>Can I use Frontend Mentor projects in my portfolio</h2>
+            <img
+              src="/assets/images/icon-plus.svg"
+              class="btn__icon"
+              data-open="/assets/images/icon-minus.svg"
+              data-close="/assets/images/icon-plus.svg"
+              alt="Minus icon"
+            />
+          </div>
+
+          <p class="answer">
+            Yes, you can use projects completed on Frontend Mentor in your
+            portfolio. It's an excellent way to showcase your skills to
+            potential employers!
+          </p>
+        </div>
+
+        <div class="faq-question">
+          <div class="question">
+            <h2>How can i get help if I'm stuck on a challenge?</h2>
+            <img
+              src="/assets/images/icon-plus.svg"
+              class="btn__icon"
+              data-open="/assets/images/icon-minus.svg"
+              data-close="/assets/images/icon-plus.svg"
+              alt="Minus icon"
+            />
+          </div>
+
+          <p class="answer">
+            The best place to get help is inside Frontend Mentor's Discord
+            community. There's a help channel where you can ask questions and
+            seek support from other community members.
+          </p>
+        </div>
+      </aticle>
+    </main>
+    <footer></footer>
+
+    <script>
+      const question = document.querySelectorAll(".faq-question");
+
+      question.forEach((item) => {
+        // console.log(item);
+        const ans = item.querySelector(".answer");
+        const btn_icon = item.querySelector(".btn__icon");
+
+        //Hide answers on load
+        if (ans) {
+          ans.style.display = "none";
+        }
+
+        //toggle
+        btn_icon.addEventListener("click", () => {
+          console.log("clicked");
+          if (ans.style.display === "none") {
+            ans.style.display = "block";
+            btn_icon.src = btn_icon.dataset.open;
+          } else {
+            ans.style.display = "none";
+            btn_icon.src = btn_icon.dataset.close;
+          }
+        });
+      });
+    </script>
+  </body>
+</html>
