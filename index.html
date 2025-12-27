@@ -115,8 +115,6 @@
             <img
               src="assets/images/icon-plus.svg"
               class="btn__icon"
-              data-open="assets/images/icon-minus.svg"
-              data-close="assets/images/icon-plus.svg"
               alt="Minus icon"
             />
           </div>
@@ -135,8 +133,6 @@
             <img
               src="assets/images/icon-plus.svg"
               class="btn__icon"
-              data-open="assets/images/icon-minus.svg"
-              data-close="assets/images/icon-plus.svg"
               alt="Minus icon"
             />
           </div>
@@ -150,12 +146,10 @@
 
         <div class="faq-question">
           <div class="question">
-            <h2>Can I use Frontend Mentor projects in my portfolio</h2>
+            <h2>Can I use Frontend Mentor projects in my portfolio?</h2>
             <img
               src="assets/images/icon-plus.svg"
               class="btn__icon"
-              data-open="assets/images/icon-minus.svg"
-              data-close="assets/images/icon-plus.svg"
               alt="Minus icon"
             />
           </div>
@@ -173,8 +167,6 @@
             <img
               src="assets/images/icon-plus.svg"
               class="btn__icon"
-              data-open="assets/images/icon-minus.svg"
-              data-close="assets/images/icon-plus.svg"
               alt="Minus icon"
             />
           </div>
@@ -208,10 +200,10 @@
           console.log("clicked");
           if (ans.style.display === "none") {
             ans.style.display = "block";
-            btn_icon.src = btn_icon.dataset.open;
+            btn_icon.src = "assets/images/icon-minus.svg";
           } else {
             ans.style.display = "none";
-            btn_icon.src = btn_icon.dataset.close;
+            btn_icon.src = "assets/images/icon-plus.svg";
           }
         });
       });
