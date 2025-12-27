@@ -31,6 +31,8 @@
         --white: hsl(0, 100%, 100%);
         --purple-100: hsl(275, 100%, 97%);
         --purple-600: hsl(292, 16%, 49%);
+        --purple-200: hsl(293, 84%, 68%);
+
         --purple-950: hsl(292, 42%, 14%);
       }
       main {
@@ -78,6 +80,10 @@
       }
       .faq-question .btn__icon {
         transition: all 0.3s ease-in-out;
+      }
+      .question:hover h2 {
+        cursor: pointer;
+        color: var(--purple-200);
       }
 
       .question h2 {
@@ -184,12 +190,13 @@
     <footer></footer>
 
     <script>
-      const question = document.querySelectorAll(".faq-question");
+      const question__container = document.querySelectorAll(".faq-question");
 
-      question.forEach((item) => {
+      question__container.forEach((item) => {
         // console.log(item);
         const ans = item.querySelector(".answer");
         const btn_icon = item.querySelector(".btn__icon");
+        const question = item.querySelector(".question");
 
         //Hide answers on load
         if (ans) {
@@ -197,7 +204,7 @@
         }
 
         //toggle
-        btn_icon.addEventListener("click", () => {
+        question.addEventListener("click", () => {
           console.log("clicked");
           if (ans.style.display === "none") {
             ans.style.display = "block";
